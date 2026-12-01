@@ -1,0 +1,10 @@
+# Intentionally vulnerable apps: bound to 127.0.0.1 only. Never expose them.
+services:
+  juice-shop:
+    image: bkimminich/juice-shop@sha256:bf5cb00387fe6dee800d8171cd99ede78a9096d59aa88875d39ad48e9558148f
+    ports: ["127.0.0.1:3333:3000"]
+  webgoat:
+    image: webgoat/webgoat@sha256:95c23e70502d0e0e11a826a73889e2ca93f965171202c17c0c59353ba67be86a
+    healthcheck:
+      disable: true  # image check calls curl, which the image lacks
+    ports: ["127.0.0.1:8080:8080", "127.0.0.1:9090:9090"]
