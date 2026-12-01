@@ -1,0 +1,7 @@
+private/
+.env*
+*.pem
+*.key
+*.pcap*
+*.har
+.DS_Store
